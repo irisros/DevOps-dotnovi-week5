@@ -23,3 +23,6 @@ jobs:
 
       - name: Login to ACR
         run: az acr login --name les5azurelabsirisesmee
+
+      - name: Build Docker image
+        run: docker build -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .

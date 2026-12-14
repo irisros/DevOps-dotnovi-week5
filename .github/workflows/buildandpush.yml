@@ -11,6 +11,7 @@ jobs:
       contents: read
 
     steps:
+
       - name: Haal broncode op
         uses: actions/checkout@v4
 
@@ -25,4 +26,4 @@ jobs:
         run: az acr login --name les5azurelabsirisesmee
 
       - name: Build Docker image
-        run: docker build -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .
+        run: docker build -f ./Dockerfile -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .

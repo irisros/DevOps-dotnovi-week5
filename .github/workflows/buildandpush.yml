@@ -12,20 +12,8 @@ jobs:
       contents: read
 
     steps:
-
       - name: Haal broncode op
         uses: actions/checkout@v4
-
-      - name: Controleer bestanden
-        run: |
-          echo "Huidige directory:"
-          pwd
-
-          echo "Bestanden:"
-          ls -la
-
-          echo "Controleer Dockerfile:"
-          test -f Dockerfile && echo "Dockerfile gevonden!" || exit 1
 
       - name: Login to Azure
         uses: azure/login@v3
@@ -34,22 +22,8 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Login to Azure Container Registry
-        run: |
-          az acr login --name les5azurelabsirisesmee
+      - name: Login to ACR
+        run: az acr login --name les5azurelabsirisesmee --resource-group rg-bela-talentship-devops-2026-student002-iris
 
-      - name: Controleer Podman
-        run: |
-          podman --version
-
-      - name: Build container image
-        run: |
-          podman build -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .
-
-      - name: Controleer gebouwde image
-        run: |
-          podman images
-
-      - name: Push image naar Azure Container Registry
-        run: |
-          podman push les5azurelabsirisesmee.azurecr.io/dotnovi:v1
+      - name: Build Docker image
+        run: docker build -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .

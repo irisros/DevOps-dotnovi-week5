@@ -27,3 +27,6 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t les5azurelabsirisesmee.azurecr.io/dotnovi:v1 .
+
+      - name: Push Docker image
+        run: docker push les5azurelabsirisesmee.azurecr.io/dotnovi:v1
